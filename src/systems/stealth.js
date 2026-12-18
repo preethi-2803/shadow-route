@@ -1,4 +1,5 @@
 import { CONFIG } from "../config.js";
+import { Guard } from "../entities/guard.js";
 
 export function parseLevel(levelData) {
   const tile = CONFIG.TILE_SIZE;
@@ -29,6 +30,19 @@ export function parseLevel(levelData) {
     }
   });
 
+  const guards = (levelData.guards || []).map(
+    (g) =>
+      new Guard({
+        speed: g.speed,
+        visionRange: g.visionRange,
+        visionAngle: g.visionAngle,
+        waypoints: g.waypoints.map((wp) => ({
+          x: wp.col * tile + tile / 2,
+          y: wp.row * tile + tile / 2,
+        })),
+      })
+  );
+
   return {
     id: levelData.id,
     name: levelData.name,
@@ -37,6 +51,7 @@ export function parseLevel(levelData) {
     walls,
     shadows,
     lights,
+    guards,
     spawn,
     exit,
   };

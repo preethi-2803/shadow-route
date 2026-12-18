@@ -11,6 +11,18 @@ export const LEVELS = [
     name: "Courtyard",
     parTime: 45,
     cloakCharges: 2,
+    guards: [
+      {
+        speed: 70,
+        visionRange: 145,
+        waypoints: [
+          { col: 8, row: 7 },
+          { col: 15, row: 7 },
+          { col: 15, row: 11 },
+          { col: 8, row: 11 },
+        ],
+      },
+    ],
     grid: [
       "########################",
       "#P..SSS....##....SSS..E#",
@@ -32,6 +44,24 @@ export const LEVELS = [
     name: "Watchpost",
     parTime: 55,
     cloakCharges: 2,
+    guards: [
+      {
+        speed: 75,
+        visionRange: 150,
+        waypoints: [
+          { col: 4, row: 5 },
+          { col: 19, row: 5 },
+        ],
+      },
+      {
+        speed: 80,
+        visionRange: 150,
+        waypoints: [
+          { col: 11, row: 1 },
+          { col: 11, row: 6 },
+        ],
+      },
+    ],
     grid: [
       "########################",
       "#P..SS..#......#..SS...#",
@@ -53,6 +83,34 @@ export const LEVELS = [
     name: "Lamp Grid",
     parTime: 65,
     cloakCharges: 2,
+    guards: [
+      {
+        speed: 80,
+        visionRange: 155,
+        waypoints: [
+          { col: 6, row: 1 },
+          { col: 17, row: 1 },
+        ],
+      },
+      {
+        speed: 85,
+        visionRange: 155,
+        waypoints: [
+          { col: 2, row: 4 },
+          { col: 21, row: 4 },
+          { col: 21, row: 8 },
+          { col: 2, row: 8 },
+        ],
+      },
+      {
+        speed: 80,
+        visionRange: 150,
+        waypoints: [
+          { col: 17, row: 11 },
+          { col: 6, row: 11 },
+        ],
+      },
+    ],
     grid: [
       "########################",
       "#P...#....SS....#.....E#",
@@ -74,6 +132,44 @@ export const LEVELS = [
     name: "Security Wing",
     parTime: 75,
     cloakCharges: 3,
+    guards: [
+      {
+        speed: 85,
+        visionRange: 160,
+        waypoints: [
+          { col: 9, row: 1 },
+          { col: 14, row: 1 },
+        ],
+      },
+      {
+        speed: 90,
+        visionRange: 160,
+        waypoints: [
+          { col: 2, row: 5 },
+          { col: 9, row: 5 },
+          { col: 9, row: 9 },
+          { col: 2, row: 9 },
+        ],
+      },
+      {
+        speed: 90,
+        visionRange: 160,
+        waypoints: [
+          { col: 21, row: 5 },
+          { col: 14, row: 5 },
+          { col: 14, row: 9 },
+          { col: 21, row: 9 },
+        ],
+      },
+      {
+        speed: 85,
+        visionRange: 155,
+        waypoints: [
+          { col: 7, row: 11 },
+          { col: 16, row: 11 },
+        ],
+      },
+    ],
     grid: [
       "########################",
       "#P.SS..#........#..SS.E#",
@@ -95,6 +191,50 @@ export const LEVELS = [
     name: "Vault Route",
     parTime: 90,
     cloakCharges: 3,
+    guards: [
+      {
+        speed: 95,
+        visionRange: 165,
+        waypoints: [
+          { col: 6, row: 1 },
+          { col: 17, row: 1 },
+        ],
+      },
+      {
+        speed: 95,
+        visionRange: 165,
+        waypoints: [
+          { col: 5, row: 4 },
+          { col: 18, row: 4 },
+        ],
+      },
+      {
+        speed: 100,
+        visionRange: 170,
+        waypoints: [
+          { col: 2, row: 6 },
+          { col: 21, row: 6 },
+        ],
+      },
+      {
+        speed: 95,
+        visionRange: 165,
+        waypoints: [
+          { col: 9, row: 11 },
+          { col: 14, row: 11 },
+          { col: 14, row: 7 },
+          { col: 9, row: 7 },
+        ],
+      },
+      {
+        speed: 90,
+        visionRange: 160,
+        waypoints: [
+          { col: 21, row: 8 },
+          { col: 21, row: 11 },
+        ],
+      },
+    ],
     grid: [
       "########################",
       "#P..#....SS..SS....#..E#",

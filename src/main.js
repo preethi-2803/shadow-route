@@ -71,6 +71,9 @@ function update(dt) {
     return;
   }
   player.update(dt, keys, currentLevel.walls);
+  for (const guard of currentLevel.guards) {
+    guard.update(dt);
+  }
 }
 
 function render() {
@@ -95,6 +98,9 @@ function render() {
 
   if (gameState.current !== CONFIG.STATES.MENU) {
     renderLevel(ctx, currentLevel);
+    for (const guard of currentLevel.guards) {
+      guard.render(ctx);
+    }
     player.render(ctx);
   }
 }
