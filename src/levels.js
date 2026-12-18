@@ -11,6 +11,13 @@ export const LEVELS = [
     name: "Courtyard",
     parTime: 45,
     cloakCharges: 2,
+    switches: [
+      {
+        col: 4,
+        row: 10,
+        targets: [{ type: "shadow", col: 11, row: 7 }],
+      },
+    ],
     guards: [
       {
         speed: 70,
@@ -44,6 +51,16 @@ export const LEVELS = [
     name: "Watchpost",
     parTime: 55,
     cloakCharges: 2,
+    switches: [
+      {
+        col: 11,
+        row: 5,
+        targets: [
+          { type: "gate", col: 19, row: 10 },
+          { type: "shadow", col: 16, row: 10 },
+        ],
+      },
+    ],
     guards: [
       {
         speed: 75,
@@ -83,6 +100,18 @@ export const LEVELS = [
     name: "Lamp Grid",
     parTime: 65,
     cloakCharges: 2,
+    switches: [
+      {
+        col: 4,
+        row: 4,
+        targets: [{ type: "shadow", col: 11, row: 4 }],
+      },
+      {
+        col: 19,
+        row: 8,
+        targets: [{ type: "gate", col: 20, row: 1 }],
+      },
+    ],
     guards: [
       {
         speed: 80,
@@ -132,6 +161,21 @@ export const LEVELS = [
     name: "Security Wing",
     parTime: 75,
     cloakCharges: 3,
+    switches: [
+      {
+        col: 4,
+        row: 7,
+        targets: [
+          { type: "shadow", col: 11, row: 5 },
+          { type: "gate", col: 16, row: 4 },
+        ],
+      },
+      {
+        col: 19,
+        row: 10,
+        targets: [{ type: "gate", col: 20, row: 1 }],
+      },
+    ],
     guards: [
       {
         speed: 85,
@@ -191,6 +235,23 @@ export const LEVELS = [
     name: "Vault Route",
     parTime: 90,
     cloakCharges: 3,
+    switches: [
+      {
+        col: 6,
+        row: 4,
+        targets: [{ type: "shadow", col: 11, row: 6 }],
+      },
+      {
+        col: 11,
+        row: 9,
+        targets: [{ type: "gate", col: 19, row: 6 }],
+      },
+      {
+        col: 17,
+        row: 4,
+        targets: [{ type: "gate", col: 20, row: 1 }],
+      },
+    ],
     guards: [
       {
         speed: 95,

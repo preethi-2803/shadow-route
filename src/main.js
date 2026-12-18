@@ -3,6 +3,9 @@ import { Player } from "./entities/player.js";
 import { LEVELS } from "./levels.js";
 import {
   checkCloakPickups,
+  getActiveShadows,
+  getCollidableWalls,
+  interactWithNearbySwitch,
   isPlayerDetected,
   parseLevel,
   renderLevel,
@@ -76,7 +79,7 @@ function update(dt) {
   if (gameState.current !== CONFIG.STATES.PLAYING) {
     return;
   }
-  player.update(dt, keys, currentLevel.walls);
+  player.update(dt, keys, getCollidableWalls(currentLevel));
   player.updateCloak(dt);
   checkCloakPickups(player, currentLevel.pickups);
   gameState.resources = player.cloakCharges;
@@ -85,7 +88,7 @@ function update(dt) {
     guard.update(dt);
   }
 
-  const detected = isPlayerDetected(player, currentLevel.guards, currentLevel.shadows);
+  const detected = isPlayerDetected(player, currentLevel.guards, getActiveShadows(currentLevel));
   gameState.suspicion = updateSuspicion(gameState.suspicion, detected, dt);
   syncHud();
 
@@ -115,7 +118,7 @@ function render() {
   }
 
   if (gameState.current !== CONFIG.STATES.MENU) {
-    renderLevel(ctx, currentLevel);
+    renderLevel(ctx, currentLevel, player);
     for (const guard of currentLevel.guards) {
       guard.render(ctx);
     }
@@ -216,6 +219,11 @@ function bindEvents() {
       ) {
         restartSector();
       }
+      return;
+    }
+
+    if (key === "e" && gameState.current === CONFIG.STATES.PLAYING) {
+      interactWithNearbySwitch(player, currentLevel);
       return;
     }
 
