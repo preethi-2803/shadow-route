@@ -1,4 +1,5 @@
 import { CONFIG } from "./config.js";
+import { Player } from "./entities/player.js";
 
 const canvas = document.getElementById("game-canvas");
 const ctx = canvas.getContext("2d");
@@ -17,6 +18,13 @@ const overlays = {
   [CONFIG.STATES.GAME_OVER]: document.getElementById("overlay-game-over"),
   [CONFIG.STATES.VICTORY]: document.getElementById("overlay-victory"),
 };
+
+const keys = new Set();
+const player = new Player(80, 80);
+const walls = [
+  { x: 240, y: 120, w: 40, h: 220 },
+  { x: 480, y: 200, w: 200, h: 40 },
+];
 
 const gameState = {
   current: CONFIG.STATES.MENU,
@@ -63,8 +71,7 @@ function update(dt) {
   if (gameState.current !== CONFIG.STATES.PLAYING) {
     return;
   }
-  // Gameplay mechanics will be integrated in subsequent phases.
-  void dt;
+  player.update(dt, keys, walls);
 }
 
 function render() {
@@ -86,6 +93,19 @@ function render() {
     ctx.lineTo(canvas.width, y);
     ctx.stroke();
   }
+
+  // Render walls
+  ctx.fillStyle = "#1e293b";
+  ctx.strokeStyle = "#334155";
+  ctx.lineWidth = 1;
+  for (const wall of walls) {
+    ctx.fillRect(wall.x, wall.y, wall.w, wall.h);
+    ctx.strokeRect(wall.x, wall.y, wall.w, wall.h);
+  }
+
+  if (gameState.current !== CONFIG.STATES.MENU) {
+    player.render(ctx);
+  }
 }
 
 function gameLoop(timestamp) {
@@ -104,12 +124,14 @@ function startNewGame() {
   gameState.timerSeconds = 0;
   gameState.resources = 0;
   gameState.suspicion = 0;
+  player.reset(80, 80);
   setState(CONFIG.STATES.PLAYING);
 }
 
 function restartSector() {
   gameState.timerSeconds = 0;
   gameState.suspicion = 0;
+  player.reset(80, 80);
   setState(CONFIG.STATES.PLAYING);
 }
 
@@ -157,6 +179,7 @@ function bindEvents() {
 
   window.addEventListener("keydown", (event) => {
     const key = event.key.toLowerCase();
+    keys.add(key);
 
     if (key === "p" || event.key === "Escape") {
       if (gameState.current === CONFIG.STATES.PLAYING) {
@@ -181,6 +204,14 @@ function bindEvents() {
     if (event.key === "Enter" && gameState.current === CONFIG.STATES.MENU) {
       startNewGame();
     }
+  });
+
+  window.addEventListener("keyup", (event) => {
+    keys.delete(event.key.toLowerCase());
+  });
+
+  window.addEventListener("blur", () => {
+    keys.clear();
   });
 
   window.addEventListener("resize", resizeCanvas);
