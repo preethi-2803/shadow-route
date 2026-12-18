@@ -1,0 +1,21 @@
+export const CONFIG = {
+  CANVAS_WIDTH: 960,
+  CANVAS_HEIGHT: 540,
+  TILE_SIZE: 40,
+  TOTAL_LEVELS: 5,
+
+  STATES: {
+    MENU: "MENU",
+    PLAYING: "PLAYING",
+    PAUSED: "PAUSED",
+    LEVEL_COMPLETE: "LEVEL_COMPLETE",
+    GAME_OVER: "GAME_OVER",
+    VICTORY: "VICTORY",
+  },
+
+  COLORS: {
+    BACKGROUND: "#070a0f",
+    GRID_LINE: "rgba(148, 163, 184, 0.06)",
+    TEXT_MUTED: "#64748b",
+  },
+};

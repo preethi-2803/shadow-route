@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0337: Shadow Route</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top HUD Bar -->
+    <header id="hud" class="hud hidden" aria-label="Game HUD">
+      <div class="hud-group">
+        <div class="hud-item">
+          <span class="hud-label">SECTOR</span>
+          <span id="hud-level" class="hud-value">01 / 05</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">TIMER</span>
+          <span id="hud-timer" class="hud-value">00:00</span>
+        </div>
+      </div>
+
+      <div class="hud-group hud-center">
+        <div class="hud-item suspicion-wrap">
+          <span class="hud-label">EXPOSURE</span>
+          <div class="suspicion-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="hud-suspicion" class="suspicion-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-group">
+        <div class="hud-item">
+          <span class="hud-label">CLOAK</span>
+          <span id="hud-resources" class="hud-value">00</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">SCORE</span>
+          <span id="hud-score" class="hud-value">0000</span>
+        </div>
+        <button id="btn-pause" class="hud-btn" type="button" title="Pause (P)">PAUSE</button>
+      </div>
+    </header>
+
+    <!-- Responsive Canvas Stage -->
+    <main class="stage-wrap">
+      <canvas id="game-canvas" width="960" height="540" aria-label="Shadow Route Game Canvas"></canvas>
+
+      <!-- Main Menu Overlay -->
+      <section id="overlay-menu" class="overlay active" aria-labelledby="menu-title">
+        <div class="panel">
+          <p class="eyebrow">OPERATION G0337</p>
+          <h1 id="menu-title" class="title">SHADOW ROUTE</h1>
+          <p class="subtitle">Stay unseen. Move through the dark. Reach extraction.</p>
+          <div class="actions">
+            <button id="btn-start" class="btn btn-primary" type="button">INFILTRATE</button>
+          </div>
+          <div class="controls-hint">
+            <span><kbd>WASD</kbd> / <kbd>Arrows</kbd> Move</span>
+            <span><kbd>E</kbd> Switch</span>
+            <span><kbd>Space</kbd> Cloak</span>
+            <span><kbd>R</kbd> Restart</span>
+            <span><kbd>P</kbd> Pause</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pause Overlay -->
+      <section id="overlay-pause" class="overlay" aria-labelledby="pause-title">
+        <div class="panel">
+          <p class="eyebrow">MISSION PAUSED</p>
+          <h2 id="pause-title" class="title-sm">HOLDING POSITION</h2>
+          <div class="actions">
+            <button id="btn-resume" class="btn btn-primary" type="button">RESUME</button>
+            <button id="btn-restart-pause" class="btn btn-secondary" type="button">RESTART SECTOR</button>
+            <button id="btn-quit" class="btn btn-ghost" type="button">ABORT TO MENU</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Level Complete Overlay -->
+      <section id="overlay-level-complete" class="overlay" aria-labelledby="level-complete-title">
+        <div class="panel">
+          <p class="eyebrow">SECTOR CLEARED</p>
+          <h2 id="level-complete-title" class="title-sm">EXTRACTION CONFIRMED</h2>
+          <p id="level-complete-summary" class="subtitle">Sector score recorded.</p>
+          <div class="actions">
+            <button id="btn-next-level" class="btn btn-primary" type="button">NEXT SECTOR</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Over Overlay -->
+      <section id="overlay-game-over" class="overlay" aria-labelledby="game-over-title">
+        <div class="panel">
+          <p class="eyebrow danger">COVER BLOWN</p>
+          <h2 id="game-over-title" class="title-sm">MISSION FAILED</h2>
+          <p id="game-over-reason" class="subtitle">Detected by patrol.</p>
+          <div class="actions">
+            <button id="btn-retry" class="btn btn-primary" type="button">RETRY SECTOR</button>
+            <button id="btn-menu-gameover" class="btn btn-ghost" type="button">MAIN MENU</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Victory Overlay -->
+      <section id="overlay-victory" class="overlay" aria-labelledby="victory-title">
+        <div class="panel">
+          <p class="eyebrow accent">ALL 5 SECTORS CLEARED</p>
+          <h2 id="victory-title" class="title-sm">GHOST PROTOCOL COMPLETE</h2>
+          <p id="victory-summary" class="subtitle">Final Score: 0000</p>
+          <div class="actions">
+            <button id="btn-play-again" class="btn btn-primary" type="button">PLAY AGAIN</button>
+            <button id="btn-menu-victory" class="btn btn-ghost" type="button">MAIN MENU</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
