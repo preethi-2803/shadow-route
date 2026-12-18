@@ -6,11 +6,43 @@ export class Player {
     this.y = y;
     this.radius = 12;
     this.speed = 210; // pixels per second
+    this.cloakActive = false;
+    this.cloakTimer = 0;
+    this.cloakDuration = 3.0;
+    this.cloakCharges = 0;
   }
 
-  reset(x = 80, y = 80) {
+  reset(x = 80, y = 80, cloakCharges = this.cloakCharges) {
     this.x = x;
     this.y = y;
+    this.cloakActive = false;
+    this.cloakTimer = 0;
+    this.cloakCharges = cloakCharges;
+  }
+
+  activateCloak() {
+    if (this.cloakActive || this.cloakCharges <= 0) {
+      return false;
+    }
+    this.cloakActive = true;
+    this.cloakTimer = this.cloakDuration;
+    this.cloakCharges -= 1;
+    return true;
+  }
+
+  updateCloak(dt) {
+    if (!this.cloakActive) {
+      return;
+    }
+    this.cloakTimer -= dt;
+    if (this.cloakTimer <= 0) {
+      this.cloakActive = false;
+      this.cloakTimer = 0;
+    }
+  }
+
+  addCloakCharge(amount = 1) {
+    this.cloakCharges += amount;
   }
 
   update(dt, keys, walls = []) {
@@ -73,6 +105,10 @@ export class Player {
 
   render(ctx) {
     ctx.save();
+    if (this.cloakActive) {
+      ctx.globalAlpha = 0.45;
+    }
+
     ctx.beginPath();
     ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
     ctx.fillStyle = "#38bdf8";
@@ -80,6 +116,23 @@ export class Player {
     ctx.lineWidth = 2;
     ctx.strokeStyle = "#e0f2fe";
     ctx.stroke();
+
+    if (this.cloakActive) {
+      ctx.globalAlpha = 0.95;
+      const ratio = Math.max(0, this.cloakTimer / this.cloakDuration);
+      ctx.beginPath();
+      ctx.arc(
+        this.x,
+        this.y,
+        this.radius + 6,
+        -Math.PI / 2,
+        -Math.PI / 2 + Math.PI * 2 * ratio
+      );
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+    }
+
     ctx.restore();
   }
 }

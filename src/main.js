@@ -1,7 +1,13 @@
 import { CONFIG } from "./config.js";
 import { Player } from "./entities/player.js";
 import { LEVELS } from "./levels.js";
-import { isPlayerDetected, parseLevel, renderLevel, updateSuspicion } from "./systems/stealth.js";
+import {
+  checkCloakPickups,
+  isPlayerDetected,
+  parseLevel,
+  renderLevel,
+  updateSuspicion,
+} from "./systems/stealth.js";
 
 const canvas = document.getElementById("game-canvas");
 const ctx = canvas.getContext("2d");
@@ -71,6 +77,10 @@ function update(dt) {
     return;
   }
   player.update(dt, keys, currentLevel.walls);
+  player.updateCloak(dt);
+  checkCloakPickups(player, currentLevel.pickups);
+  gameState.resources = player.cloakCharges;
+
   for (const guard of currentLevel.guards) {
     guard.update(dt);
   }
@@ -128,7 +138,7 @@ function loadLevel(index) {
   gameState.resources = currentLevel.cloakCharges;
   gameState.timerSeconds = 0;
   gameState.suspicion = 0;
-  player.reset(currentLevel.spawn.x, currentLevel.spawn.y);
+  player.reset(currentLevel.spawn.x, currentLevel.spawn.y, currentLevel.cloakCharges);
 }
 
 function startNewGame() {
@@ -205,6 +215,15 @@ function bindEvents() {
         gameState.current === CONFIG.STATES.GAME_OVER
       ) {
         restartSector();
+      }
+      return;
+    }
+
+    if (event.code === "Space" && gameState.current === CONFIG.STATES.PLAYING) {
+      event.preventDefault();
+      if (player.activateCloak()) {
+        gameState.resources = player.cloakCharges;
+        syncHud();
       }
       return;
     }

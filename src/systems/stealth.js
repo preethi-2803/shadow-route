@@ -6,6 +6,7 @@ export function parseLevel(levelData) {
   const walls = [];
   const shadows = [];
   const lights = [];
+  const pickups = [];
   let spawn = { x: tile * 1.5, y: tile * 1.5 };
   let exit = { x: tile * 22, y: tile * 1, w: tile, h: tile };
 
@@ -24,6 +25,9 @@ export function parseLevel(levelData) {
       } else if (ch === "E") {
         exit = rect;
         lights.push(rect);
+      } else if (ch === "C") {
+        lights.push(rect);
+        pickups.push({ ...rect, collected: false });
       } else {
         lights.push(rect);
       }
@@ -51,6 +55,7 @@ export function parseLevel(levelData) {
     walls,
     shadows,
     lights,
+    pickups,
     guards,
     spawn,
     exit,
@@ -83,10 +88,22 @@ export function isPointInVisionCone(guard, px, py) {
 }
 
 export function isPlayerDetected(player, guards, shadows) {
-  if (isPlayerInShadow(player, shadows)) {
+  if (player.cloakActive || isPlayerInShadow(player, shadows)) {
     return false;
   }
   return guards.some((guard) => isPointInVisionCone(guard, player.x, player.y));
+}
+
+export function checkCloakPickups(player, pickups) {
+  for (const p of pickups) {
+    if (p.collected) continue;
+    const cx = p.x + p.w / 2;
+    const cy = p.y + p.h / 2;
+    if (Math.hypot(player.x - cx, player.y - cy) <= player.radius + 10) {
+      p.collected = true;
+      player.addCloakCharge(1);
+    }
+  }
 }
 
 export function updateSuspicion(currentSuspicion, detected, dt, riseRate = 65, fallRate = 35) {
@@ -127,6 +144,20 @@ export function renderLevel(ctx, parsedLevel) {
   for (const w of parsedLevel.walls) {
     ctx.fillRect(w.x, w.y, w.w, w.h);
     ctx.strokeRect(w.x, w.y, w.w, w.h);
+  }
+
+  // Cloak pickups
+  for (const p of parsedLevel.pickups || []) {
+    if (p.collected) continue;
+    const cx = p.x + p.w / 2;
+    const cy = p.y + p.h / 2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(56, 189, 248, 0.35)";
+    ctx.fill();
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 2;
+    ctx.stroke();
   }
 
   // Extraction exit
