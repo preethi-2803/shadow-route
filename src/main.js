@@ -98,12 +98,23 @@ function gameLoop(timestamp) {
   requestAnimationFrame(gameLoop);
 }
 
+function startNewGame() {
+  gameState.levelIndex = 0;
+  gameState.score = 0;
+  gameState.timerSeconds = 0;
+  gameState.resources = 0;
+  gameState.suspicion = 0;
+  setState(CONFIG.STATES.PLAYING);
+}
+
+function restartSector() {
+  gameState.timerSeconds = 0;
+  gameState.suspicion = 0;
+  setState(CONFIG.STATES.PLAYING);
+}
+
 function bindEvents() {
-  document.getElementById("btn-start").addEventListener("click", () => {
-    gameState.levelIndex = 0;
-    gameState.score = 0;
-    setState(CONFIG.STATES.PLAYING);
-  });
+  document.getElementById("btn-start").addEventListener("click", startNewGame);
 
   document.getElementById("btn-pause").addEventListener("click", () => {
     if (gameState.current === CONFIG.STATES.PLAYING) {
@@ -117,43 +128,58 @@ function bindEvents() {
     }
   });
 
-  document.getElementById("btn-restart-pause").addEventListener("click", () => {
-    setState(CONFIG.STATES.PLAYING);
-  });
+  document.getElementById("btn-restart-pause").addEventListener("click", restartSector);
 
   document.getElementById("btn-quit").addEventListener("click", () => {
     setState(CONFIG.STATES.MENU);
   });
 
-  document.getElementById("btn-retry").addEventListener("click", () => {
-    setState(CONFIG.STATES.PLAYING);
-  });
+  document.getElementById("btn-retry").addEventListener("click", restartSector);
 
   document.getElementById("btn-menu-gameover").addEventListener("click", () => {
     setState(CONFIG.STATES.MENU);
   });
 
   document.getElementById("btn-next-level").addEventListener("click", () => {
-    setState(CONFIG.STATES.PLAYING);
+    if (gameState.levelIndex + 1 < CONFIG.TOTAL_LEVELS) {
+      gameState.levelIndex += 1;
+      restartSector();
+    } else {
+      setState(CONFIG.STATES.VICTORY);
+    }
   });
 
-  document.getElementById("btn-play-again").addEventListener("click", () => {
-    gameState.levelIndex = 0;
-    gameState.score = 0;
-    setState(CONFIG.STATES.PLAYING);
-  });
+  document.getElementById("btn-play-again").addEventListener("click", startNewGame);
 
   document.getElementById("btn-menu-victory").addEventListener("click", () => {
     setState(CONFIG.STATES.MENU);
   });
 
   window.addEventListener("keydown", (event) => {
-    if (event.key.toLowerCase() === "p" || event.key === "Escape") {
+    const key = event.key.toLowerCase();
+
+    if (key === "p" || event.key === "Escape") {
       if (gameState.current === CONFIG.STATES.PLAYING) {
         setState(CONFIG.STATES.PAUSED);
       } else if (gameState.current === CONFIG.STATES.PAUSED) {
         setState(CONFIG.STATES.PLAYING);
       }
+      return;
+    }
+
+    if (key === "r") {
+      if (
+        gameState.current === CONFIG.STATES.PLAYING ||
+        gameState.current === CONFIG.STATES.PAUSED ||
+        gameState.current === CONFIG.STATES.GAME_OVER
+      ) {
+        restartSector();
+      }
+      return;
+    }
+
+    if (event.key === "Enter" && gameState.current === CONFIG.STATES.MENU) {
+      startNewGame();
     }
   });
 
