@@ -67,6 +67,35 @@ export function isPlayerInShadow(player, shadows) {
   );
 }
 
+export function isPointInVisionCone(guard, px, py) {
+  const dx = px - guard.x;
+  const dy = py - guard.y;
+  const dist = Math.hypot(dx, dy);
+  if (dist > guard.visionRange) {
+    return false;
+  }
+
+  let angleDiff = Math.atan2(dy, dx) - guard.angle;
+  while (angleDiff > Math.PI) angleDiff -= Math.PI * 2;
+  while (angleDiff < -Math.PI) angleDiff += Math.PI * 2;
+
+  return Math.abs(angleDiff) <= guard.visionAngle / 2;
+}
+
+export function isPlayerDetected(player, guards, shadows) {
+  if (isPlayerInShadow(player, shadows)) {
+    return false;
+  }
+  return guards.some((guard) => isPointInVisionCone(guard, player.x, player.y));
+}
+
+export function updateSuspicion(currentSuspicion, detected, dt, riseRate = 65, fallRate = 35) {
+  const next = detected
+    ? currentSuspicion + riseRate * dt
+    : currentSuspicion - fallRate * dt;
+  return Math.max(0, Math.min(100, next));
+}
+
 export function isPlayerAtExit(player, exit) {
   const closestX = Math.max(exit.x, Math.min(player.x, exit.x + exit.w));
   const closestY = Math.max(exit.y, Math.min(player.y, exit.y + exit.h));

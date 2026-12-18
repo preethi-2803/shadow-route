@@ -1,7 +1,7 @@
 import { CONFIG } from "./config.js";
 import { Player } from "./entities/player.js";
 import { LEVELS } from "./levels.js";
-import { parseLevel, renderLevel } from "./systems/stealth.js";
+import { isPlayerDetected, parseLevel, renderLevel, updateSuspicion } from "./systems/stealth.js";
 
 const canvas = document.getElementById("game-canvas");
 const ctx = canvas.getContext("2d");
@@ -73,6 +73,14 @@ function update(dt) {
   player.update(dt, keys, currentLevel.walls);
   for (const guard of currentLevel.guards) {
     guard.update(dt);
+  }
+
+  const detected = isPlayerDetected(player, currentLevel.guards, currentLevel.shadows);
+  gameState.suspicion = updateSuspicion(gameState.suspicion, detected, dt);
+  syncHud();
+
+  if (gameState.suspicion >= 100) {
+    setState(CONFIG.STATES.GAME_OVER);
   }
 }
 
