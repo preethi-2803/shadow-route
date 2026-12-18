@@ -1,5 +1,7 @@
 import { CONFIG } from "./config.js";
 import { Player } from "./entities/player.js";
+import { LEVELS } from "./levels.js";
+import { parseLevel, renderLevel } from "./systems/stealth.js";
 
 const canvas = document.getElementById("game-canvas");
 const ctx = canvas.getContext("2d");
@@ -21,10 +23,7 @@ const overlays = {
 
 const keys = new Set();
 const player = new Player(80, 80);
-const walls = [
-  { x: 240, y: 120, w: 40, h: 220 },
-  { x: 480, y: 200, w: 200, h: 40 },
-];
+let currentLevel = parseLevel(LEVELS[0]);
 
 const gameState = {
   current: CONFIG.STATES.MENU,
@@ -71,7 +70,7 @@ function update(dt) {
   if (gameState.current !== CONFIG.STATES.PLAYING) {
     return;
   }
-  player.update(dt, keys, walls);
+  player.update(dt, keys, currentLevel.walls);
 }
 
 function render() {
@@ -94,16 +93,8 @@ function render() {
     ctx.stroke();
   }
 
-  // Render walls
-  ctx.fillStyle = "#1e293b";
-  ctx.strokeStyle = "#334155";
-  ctx.lineWidth = 1;
-  for (const wall of walls) {
-    ctx.fillRect(wall.x, wall.y, wall.w, wall.h);
-    ctx.strokeRect(wall.x, wall.y, wall.w, wall.h);
-  }
-
   if (gameState.current !== CONFIG.STATES.MENU) {
+    renderLevel(ctx, currentLevel);
     player.render(ctx);
   }
 }
@@ -118,20 +109,23 @@ function gameLoop(timestamp) {
   requestAnimationFrame(gameLoop);
 }
 
+function loadLevel(index) {
+  currentLevel = parseLevel(LEVELS[index]);
+  gameState.resources = currentLevel.cloakCharges;
+  gameState.timerSeconds = 0;
+  gameState.suspicion = 0;
+  player.reset(currentLevel.spawn.x, currentLevel.spawn.y);
+}
+
 function startNewGame() {
   gameState.levelIndex = 0;
   gameState.score = 0;
-  gameState.timerSeconds = 0;
-  gameState.resources = 0;
-  gameState.suspicion = 0;
-  player.reset(80, 80);
+  loadLevel(0);
   setState(CONFIG.STATES.PLAYING);
 }
 
 function restartSector() {
-  gameState.timerSeconds = 0;
-  gameState.suspicion = 0;
-  player.reset(80, 80);
+  loadLevel(gameState.levelIndex);
   setState(CONFIG.STATES.PLAYING);
 }
 
